@@ -1,6 +1,12 @@
 name: Build firmwares
 
 on:
+  push:
+    branches:
+      - sisdk-2026.6.x
+    paths:
+      - 'manifests/tuya/**'
+      - '.github/workflows/build.yaml'
   workflow_dispatch:
     inputs:
       manifest_glob:
@@ -63,7 +69,7 @@ jobs:
       - name: Read repository information
         id: read-repo-info
         run: |
-          base_image=$(echo "${{ inputs.build_image || github.repository }}" | awk '{print tolower($0)}')
+          base_image=$(echo "${{ inputs.build_image || 'Nerivec/silabs-firmware-builder' }}" | awk '{print tolower($0)}')
           tag_name=$(echo "${{ hashFiles('Dockerfile', 'requirements.txt') }}" | cut -c-16)
 
           image_name=$base_image
@@ -132,7 +138,7 @@ jobs:
 
       - id: set-matrix
         run: |
-          echo "matrix=$(find manifests -type f -name "${{ inputs.manifest_glob || '*' }}.yaml" -print | sort | jq -R -s -c 'split("\n")[:-1]')" >> $GITHUB_OUTPUT
+          echo "matrix=$(find manifests -type f -name "${{ inputs.manifest_glob || 'tuya_zs3l*' }}.yaml" -print | sort | jq -R -s -c 'split("\n")[:-1]')" >> $GITHUB_OUTPUT
 
   build-firmwares:
     name: Firmware builder
