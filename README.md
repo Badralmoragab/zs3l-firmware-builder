@@ -1,3 +1,20 @@
+# SKYMICS Tuya Zigbee Firmware Builder (ZS3L / ZSU / ZS2S)
+
+Custom Silicon Labs Zigbee NCP + Gecko bootloader builds for Tuya EFR32MG21 modules,
+used as Zigbee2MQTT coordinators behind an ESP32-S3 serial-over-TCP bridge.
+
+| Module | Chip | UART TX / RX | CTS / RTS | Bootloader pin | Manifests | Flashing guide |
+|---|---|---|---|---|---|---|
+| ZS3L | EFR32MG21A020F768 / F1024 | PD00 / PD01 | PA03 / PA04 | PC01 | `tuya_zs3l*` | [docs/flashing/ZS3L.md](docs/flashing/ZS3L.md) |
+| ZSU (vertical, bottom row) | EFR32MG21A020F1024 | PA03 / PA04 | PA00 / PB00 | PB01 | `tuya_zsu_*` | [docs/flashing/ZSU.md](docs/flashing/ZSU.md) |
+| ZS2S | EFR32MG21A020F768 | PA05 / PA06 | PA00 / PB00 | PB01 | `tuya_zs2s_*` | [docs/flashing/ZS2S.md](docs/flashing/ZS2S.md) |
+
+All builds: 115200 baud, hardware flow control (`rtscts: true`), bootloader entry pin active LOW.
+Builds run automatically on push to `manifests/tuya/**`; firmware files are in the **Actions** run artifacts
+(or in **Releases** when a release is published).
+
+---
+
 # Silicon Labs ZigBee firmware builder repository
 
 > [!IMPORTANT]
