@@ -138,7 +138,7 @@ jobs:
 
       - id: set-matrix
         run: |
-          echo "matrix=$(find manifests -type f -name "${{ inputs.manifest_glob || 'tuya_zs3l*' }}.yaml" -print | sort | jq -R -s -c 'split("\n")[:-1]')" >> $GITHUB_OUTPUT
+          echo "matrix=$(find manifests -type f -name "${{ inputs.manifest_glob || 'tuya_*' }}.yaml" -print | sort | jq -R -s -c 'split("\n")[:-1]')" >> $GITHUB_OUTPUT
 
   build-firmwares:
     name: Firmware builder
